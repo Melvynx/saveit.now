@@ -23,6 +23,7 @@ import { Route as ProducthuntRouteImport } from "./routes/producthunt";
 import { Route as PrivacyRouteImport } from "./routes/privacy";
 import { Route as PricingRouteImport } from "./routes/pricing";
 import { Route as PostsRouteImport } from "./routes/posts";
+import { Route as LlmsDottxtRouteImport } from "./routes/llms[.]txt";
 import { Route as IosRouteImport } from "./routes/ios";
 import { Route as ImportsRouteImport } from "./routes/imports";
 import { Route as HomeRouteImport } from "./routes/home";
@@ -148,6 +149,11 @@ const PricingRoute = PricingRouteImport.update({
 const PostsRoute = PostsRouteImport.update({
   id: "/posts",
   path: "/posts",
+  getParentRoute: () => rootRouteImport,
+} as any);
+const LlmsDottxtRoute = LlmsDottxtRouteImport.update({
+  id: "/llms.txt",
+  path: "/llms.txt",
   getParentRoute: () => rootRouteImport,
 } as any);
 const IosRoute = IosRouteImport.update({
@@ -452,6 +458,7 @@ export interface FileRoutesByFullPath {
   "/home": typeof HomeRoute;
   "/imports": typeof ImportsRoute;
   "/ios": typeof IosRoute;
+  "/llms.txt": typeof LlmsDottxtRoute;
   "/posts": typeof PostsRouteWithChildren;
   "/pricing": typeof PricingRoute;
   "/privacy": typeof PrivacyRoute;
@@ -523,6 +530,7 @@ export interface FileRoutesByTo {
   "/home": typeof HomeRoute;
   "/imports": typeof ImportsRoute;
   "/ios": typeof IosRoute;
+  "/llms.txt": typeof LlmsDottxtRoute;
   "/posts": typeof PostsRouteWithChildren;
   "/pricing": typeof PricingRoute;
   "/privacy": typeof PrivacyRoute;
@@ -596,6 +604,7 @@ export interface FileRoutesById {
   "/home": typeof HomeRoute;
   "/imports": typeof ImportsRoute;
   "/ios": typeof IosRoute;
+  "/llms.txt": typeof LlmsDottxtRoute;
   "/posts": typeof PostsRouteWithChildren;
   "/pricing": typeof PricingRoute;
   "/privacy": typeof PrivacyRoute;
@@ -670,6 +679,7 @@ export interface FileRouteTypes {
     | "/home"
     | "/imports"
     | "/ios"
+    | "/llms.txt"
     | "/posts"
     | "/pricing"
     | "/privacy"
@@ -741,6 +751,7 @@ export interface FileRouteTypes {
     | "/home"
     | "/imports"
     | "/ios"
+    | "/llms.txt"
     | "/posts"
     | "/pricing"
     | "/privacy"
@@ -813,6 +824,7 @@ export interface FileRouteTypes {
     | "/home"
     | "/imports"
     | "/ios"
+    | "/llms.txt"
     | "/posts"
     | "/pricing"
     | "/privacy"
@@ -886,6 +898,7 @@ export interface RootRouteChildren {
   HomeRoute: typeof HomeRoute;
   ImportsRoute: typeof ImportsRoute;
   IosRoute: typeof IosRoute;
+  LlmsDottxtRoute: typeof LlmsDottxtRoute;
   PostsRoute: typeof PostsRouteWithChildren;
   PricingRoute: typeof PricingRoute;
   PrivacyRoute: typeof PrivacyRoute;
@@ -1015,6 +1028,13 @@ declare module "@tanstack/react-router" {
       path: "/posts";
       fullPath: "/posts";
       preLoaderRoute: typeof PostsRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
+    "/llms.txt": {
+      id: "/llms.txt";
+      path: "/llms.txt";
+      fullPath: "/llms.txt";
+      preLoaderRoute: typeof LlmsDottxtRouteImport;
       parentRoute: typeof rootRouteImport;
     };
     "/ios": {
@@ -1578,6 +1598,7 @@ const rootRouteChildren: RootRouteChildren = {
   HomeRoute: HomeRoute,
   ImportsRoute: ImportsRoute,
   IosRoute: IosRoute,
+  LlmsDottxtRoute: LlmsDottxtRoute,
   PostsRoute: PostsRouteWithChildren,
   PricingRoute: PricingRoute,
   PrivacyRoute: PrivacyRoute,

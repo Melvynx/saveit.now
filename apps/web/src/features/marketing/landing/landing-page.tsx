@@ -7,6 +7,7 @@ import { LandingPricing } from "@/features/marketing/landing/pricing";
 import { LandingProblem } from "@/features/marketing/landing/problem";
 import { LANDING_HEAD_LINKS, LandingStyle } from "@/features/marketing/landing/theme";
 import { Footer } from "@/features/page/footer";
+import { SITE_JSON_LD_META } from "@/lib/seo/structured-data";
 
 export const LANDING_HEAD = {
   meta: [
@@ -16,6 +17,7 @@ export const LANDING_HEAD = {
       content:
         "One tap to save any link. An AI agent reads it, files it, and finds it back the moment you ask. Zero folders, zero tags, zero organizing.",
     },
+    SITE_JSON_LD_META,
   ],
   links: LANDING_HEAD_LINKS,
 };

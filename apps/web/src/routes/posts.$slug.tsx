@@ -20,9 +20,48 @@ async function getPostData(data: { slug: string }) {
 
 export const Route = createFileRoute("/posts/$slug")({
   loader: ({ params }) => getPostData(params),
-  head: () => ({
-    links: LANDING_HEAD_LINKS,
-  }),
+  head: ({ loaderData, params }) => {
+    const post = loaderData?.post;
+    if (!post) {
+      return { links: LANDING_HEAD_LINKS };
+    }
+
+    const canonicalUrl = `https://saveit.now/posts/${params.slug}`;
+    const bannerUrl = post.frontmatter.banner.startsWith("http")
+      ? post.frontmatter.banner
+      : `https://saveit.now${post.frontmatter.banner}`;
+
+    return {
+      meta: [
+        { title: `${post.frontmatter.title} | SaveIt.now` },
+        { name: "description", content: post.frontmatter.description },
+        {
+          name: "keywords",
+          content: post.frontmatter.tags?.join(", ") ?? "AI bookmark manager",
+        },
+        { name: "robots", content: "index, follow, max-image-preview:large" },
+        { property: "og:type", content: "article" },
+        { property: "og:title", content: post.frontmatter.title },
+        {
+          property: "og:description",
+          content: post.frontmatter.description,
+        },
+        { property: "og:url", content: canonicalUrl },
+        { property: "og:image", content: bannerUrl },
+        { name: "twitter:card", content: "summary_large_image" },
+        { name: "twitter:title", content: post.frontmatter.title },
+        {
+          name: "twitter:description",
+          content: post.frontmatter.description,
+        },
+        { name: "twitter:image", content: bannerUrl },
+      ],
+      links: [
+        ...LANDING_HEAD_LINKS,
+        { rel: "canonical", href: canonicalUrl },
+      ],
+    };
+  },
   component: BlogPostPage,
 });
 
@@ -42,8 +81,60 @@ function BlogPostPage() {
     );
   }
 
+  const canonicalUrl = `https://saveit.now/posts/${post.slug}`;
+  const bannerUrl = post.frontmatter.banner.startsWith("http")
+    ? post.frontmatter.banner
+    : `https://saveit.now${post.frontmatter.banner}`;
+  const structuredData = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BlogPosting",
+        headline: post.frontmatter.title,
+        description: post.frontmatter.description,
+        image: bannerUrl,
+        datePublished: new Date(post.frontmatter.date).toISOString(),
+        dateModified: new Date(post.frontmatter.date).toISOString(),
+        inLanguage: "en",
+        mainEntityOfPage: canonicalUrl,
+        author: {
+          "@type": "Person",
+          name: post.frontmatter.author,
+        },
+        publisher: {
+          "@type": "Organization",
+          name: "SaveIt.now",
+          url: "https://saveit.now",
+        },
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: "SaveIt Blog",
+            item: "https://saveit.now/posts",
+          },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: post.frontmatter.title,
+            item: canonicalUrl,
+          },
+        ],
+      },
+    ],
+  };
+
   return (
     <div className="landing-page landing-dusk dark bg-[#120a10] text-[#f7ede8]">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(structuredData).replaceAll("<", "\\u003c"),
+        }}
+      />
       <LandingStyle />
       <LandingHeader />
       <div className="mx-auto max-w-6xl px-6 pt-24 pb-24 sm:pt-28">
