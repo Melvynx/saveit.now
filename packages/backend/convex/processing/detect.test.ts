@@ -1,6 +1,9 @@
 import { describe, expect, it } from "vitest";
+import { TwitterApiError } from "react-tweet/api";
 import {
   getTweetId,
+  isTweetForbiddenError,
+  tweetNeedsFetchFailedFallback,
   isTweetUrl,
   isUsableRenderedHtml,
   buildRedditPostHtml,
@@ -230,5 +233,51 @@ describe("isUsableRenderedHtml", () => {
         `<title>App</title><body><div id="root"></div><script>${"x".repeat(5000)}</script></body>`,
       ),
     ).toBe(false);
+  });
+});
+
+describe("isTweetForbiddenError", () => {
+  it("matches a react-tweet 403 Forbidden", () => {
+    expect(
+      isTweetForbiddenError(
+        new TwitterApiError({
+          message: "Forbidden",
+          status: 403,
+          data: { error: "Forbidden" },
+        }),
+      ),
+    ).toBe(true);
+    // A duplicated react-tweet module copy breaks instanceof, not name/status.
+    expect(
+      isTweetForbiddenError({ name: "TwitterApiError", status: 403 }),
+    ).toBe(true);
+  });
+
+  it("ignores every other error", () => {
+    for (const status of [429, 500, 404]) {
+      expect(
+        isTweetForbiddenError(
+          new TwitterApiError({ message: "x", status, data: {} }),
+        ),
+      ).toBe(false);
+    }
+    expect(isTweetForbiddenError(new Error("Forbidden"))).toBe(false);
+    expect(isTweetForbiddenError(new TypeError("fetch failed"))).toBe(false);
+    expect(
+      isTweetForbiddenError({ name: "TwitterApiError", status: "403" }),
+    ).toBe(false);
+    expect(isTweetForbiddenError(null)).toBe(false);
+    expect(isTweetForbiddenError(undefined)).toBe(false);
+    expect(isTweetForbiddenError("Forbidden")).toBe(false);
+  });
+});
+
+describe("tweetNeedsFetchFailedFallback", () => {
+  it("only falls back on an explicit forbidden signal", () => {
+    expect(tweetNeedsFetchFailedFallback(false)).toBe(true);
+    expect(tweetNeedsFetchFailedFallback(true)).toBe(false);
+    // Replayed journal entries from before the fix returned null.
+    expect(tweetNeedsFetchFailedFallback(null)).toBe(false);
+    expect(tweetNeedsFetchFailedFallback(undefined)).toBe(false);
   });
 });
