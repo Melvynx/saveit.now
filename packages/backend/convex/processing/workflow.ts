@@ -35,6 +35,7 @@ import {
   getRedditPost,
   getYouTubeVideoId,
   isTweetUrl,
+  tweetNeedsFetchFailedFallback,
 } from "./detect";
 import { failProcessing } from "./runs";
 
@@ -119,11 +120,18 @@ export const processBookmark = defineWorkflow(components.workflow, {
       { bookmarkId, step: STEP.getTweet },
       { name: "step-get-tweet" },
     );
-    await step.runAction(
+    const processed = await step.runAction(
       internal.processing.steps.processTweet,
       { bookmarkId, userId },
       { name: "process-tweet" },
     );
+    if (tweetNeedsFetchFailedFallback(processed)) {
+      await step.runMutation(
+        internal.processing.runs.markFetchFailed,
+        { bookmarkId },
+        { name: "mark-fetch-failed" },
+      );
+    }
     await step.runMutation(
       internal.processing.runs.finish,
       { bookmarkId },

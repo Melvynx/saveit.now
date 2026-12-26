@@ -56,6 +56,28 @@ export function isTweetUrl(url: string): boolean {
   return getTweetId(url) !== undefined;
 }
 
+/**
+ * Whether react-tweet's getTweet failed because the syndication API answered
+ * 403 Forbidden. Matched by name/status rather than instanceof so a
+ * duplicated react-tweet module copy is still recognized.
+ */
+export function isTweetForbiddenError(err: unknown): boolean {
+  if (typeof err !== "object" || err === null) return false;
+  const { name, status } = err as { name?: unknown; status?: unknown };
+  return name === "TwitterApiError" && status === 403;
+}
+
+/**
+ * Whether the workflow should mark a tweet fetch-failed after processTweet.
+ * Only an explicit `false` counts: journal entries replayed from before the
+ * boolean return type resolved to `null` and were processed.
+ */
+export function tweetNeedsFetchFailedFallback(
+  processed: boolean | null | undefined,
+): boolean {
+  return processed === false;
+}
+
 const BOT_WALL_TITLE =
   /just a moment|attention required|making sure you'?re not a bot|access denied|are you a robot|verify you are human|security check|captcha|ddos-guard|request blocked|^blocked$|you'?ve been blocked|403 forbidden|pardon our interruption/i;
 
