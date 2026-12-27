@@ -43,5 +43,9 @@
     </dict>
     <key>AppGroupIdentifier</key>
     <string>group.now.saveit.saveitapp</string>
+    <key>LSApplicationQueriesSchemes</key>
+    <array>
+      <string>saveit</string>
+    </array>
   </dict>
 </plist>

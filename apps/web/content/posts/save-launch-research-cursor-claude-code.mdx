@@ -1,0 +1,114 @@
+---
+title: "How I Save Launch Research, Retrieve It, and Ship From Cursor"
+description: "My first-hand SaveIt workflow for collecting product references, finding the useful evidence later, and turning a shipped release into an owned-list launch."
+date: 2026-08-14
+published: true
+featured: true
+category: "AI workflows"
+tags:
+  - Cursor
+  - Claude Code
+  - research workflow
+  - SaaS launch
+banner: "/docs/link-search-bar.gif"
+author: "Melvynx"
+---
+
+The useful AI bookmark workflow is not “save more links.” It is **capture a source when it matters, retrieve the exact evidence during the build, and delete the gap between research and shipping**. I use SaveIt as that memory layer, then Cursor or Claude Code works from the release evidence and Lumail prepares the owned-list launch.
+
+This page owns the research-to-release task. It is not another generic list of AI tools, and SaveIt is not required when the repository already contains every source you need.
+
+## My capture-to-launch loop
+
+1. Save the primary source, product page, video, or example while I am researching.
+2. Let SaveIt retain the link and make it retrievable with search, types, and tags.
+3. Reopen the relevant sources when I write the implementation or release brief.
+4. Put verified claims, screenshots, and limitations into the repository.
+5. Ask Cursor or Claude Code to prepare the launch from that evidence.
+6. Review the campaign and send it to the relevant segment of my owned list.
+
+The cost stays low because each tool has one job. SaveIt does not write the launch. Cursor does not become the source of truth. The email platform does not invent the product story.
+
+## A real SaveIt workspace, not a stock dashboard
+
+The retained product capture below shows the search bar inside my real SaveIt workspace. The counter visible in that recording reads **1,052** saved items, and the interface offers direct add, type, tag, and filter paths from the same field.
+
+![SaveIt workspace search bar showing direct bookmark capture and a visible count of 1,052 saved items](/docs/link-search-bar.gif)
+
+_First-party retained capture from Melvyn's SaveIt workspace. The count belongs to that recorded state; it is not a promise about another account or the current production total._
+
+That detail matters because the hard problem appears after the first hundred links. Saving is easy. Finding the one source that supports a release claim six weeks later is the valuable step.
+
+## Save primary evidence, not summaries of summaries
+
+When I research a product decision, I prefer the closest available source:
+
+- official product or pricing documentation;
+- the actual repository, issue, or changelog;
+- a first-party video or technical walkthrough;
+- measured analytics with a defined period;
+- a screenshot captured from the current product state.
+
+I can still save commentary, but I do not let a third-party article silently replace the primary source. When pricing or integrations change, the original documentation is where the claim must be rechecked.
+
+This is especially important for comparison and “best tool” articles. A model can produce a fluent table from stale facts. A saved primary source gives the next agent a place to verify each cell.
+
+## Use the URL shortcut when the context is already in the browser
+
+SaveIt supports a direct URL capture flow. In the retained walkthrough below, a YouTube URL is already open in the browser and is handed to SaveIt without first building a folder taxonomy.
+
+![Browser walkthrough saving a YouTube URL into SaveIt](/docs/saveit-url.gif)
+
+The cheapest capture system is the one I will actually use. I can add structure later when the source becomes part of a real project. Premature folders make capture slower without improving the launch.
+
+## Retrieve by the question the release needs to answer
+
+I do not search for a vague topic such as “email.” I search for the decision in front of me:
+
+- Which current pricing page supports the comparison?
+- Where is the implementation guide for the integration I used?
+- Which screenshot shows the shipped state rather than a mock?
+- What limitation must appear beside this product claim?
+- Which source explains the mechanism in primary terms?
+
+The result becomes a small evidence pack. I copy durable facts and source URLs into the release brief, then Cursor or Claude Code can work locally without depending on an opaque browsing session.
+
+## Hand Cursor a bounded evidence pack
+
+My launch prompt is narrow:
+
+> Read the release brief, changelog, approved screenshots, and cited sources in this repository. Extract only supported product claims. Flag stale prices, missing dates, or conflicts. Draft one launch angle around the user result. Do not schedule or send.
+
+This boundary prevents three common failures:
+
+1. the agent treats a saved headline as verified fact;
+2. the copy promises a result the screenshot cannot prove;
+3. “write an email” becomes an accidental delivery request.
+
+For the build and teaching layer, I document the complete founder workflow on [Codelynx](https://codelynx.dev/posts/stack-saas-claude-code-email-owned-list). For a YouTube release, the [Thumbfast case study](https://thumbfa.st/posts/saas-launch-thumbnail-workflow-codelynx) shows how the same shipped evidence becomes a visual launch asset.
+
+## Send only after the repository and destination agree
+
+Once the draft exists, I read back the audience rule, recipient estimate, sender, and every destination URL. The product page, price, and CTA must agree with the release brief.
+
+I use the [Lumail Claude Code email MCP playbook](https://lumail.io/docs/playbooks/email-mcp-claude-code-product-launch?ref=melvynx) for that operating loop. Lumail is the campaign layer; SaveIt remains the retrieval layer.
+
+If the launch uses a quiz to qualify interest, [QuizUp's owned-list launch workflow](https://quizup.app/blog/launch-online-quiz-email-list) owns that separate task. I do not add a quiz, thumbnail, or bookmark step merely to make the stack look larger.
+
+## What this workflow does not prove
+
+The screenshots demonstrate real capture and retrieval surfaces. They do not prove that saving more links improves revenue, that every page can be parsed, or that an AI agent will interpret every source correctly.
+
+The operational safeguards are simple:
+
+- open the primary source before publishing a time-sensitive claim;
+- retain the date and context of screenshots;
+- redact private data before using a product capture publicly;
+- keep launch facts in the repository, not only inside a chat;
+- treat generated copy as a draft until the product owner reviews it.
+
+## The smallest version you can use today
+
+Save one primary source for the feature you are shipping. Put its URL beside the relevant claim in the release brief. Add one current screenshot and one honest limitation. Then ask your editor agent to draft the launch from those files.
+
+When the draft is ready, use the same source-of-truth prompt pack rather than inventing another lead magnet: [the seven prompts that run a newsletter](https://lumail.io/?prompts=1&ref=melvynx).

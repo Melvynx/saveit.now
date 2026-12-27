@@ -53,7 +53,11 @@ export function EditableText({
 
   useEffect(() => {
     if (!isEditing || !textareaRef.current) return;
-    if (typeof CSS !== "undefined" && CSS.supports("field-sizing", "content")) {
+    if (
+      typeof CSS !== "undefined" &&
+      typeof CSS.supports === "function" &&
+      CSS.supports("field-sizing", "content")
+    ) {
       return;
     }
 

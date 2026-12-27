@@ -1,6 +1,9 @@
+import * as matchers from "@testing-library/jest-dom/matchers";
 import { cleanup } from "@testing-library/react";
 import { fetch } from "cross-fetch";
-import { beforeEach, vi } from "vitest";
+import { beforeEach, expect, vi } from "vitest";
+
+expect.extend(matchers);
 
 beforeEach(() => {
   cleanup();

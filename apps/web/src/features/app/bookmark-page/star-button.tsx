@@ -18,6 +18,7 @@ interface StarButtonProps {
   size?: "default" | "sm" | "lg" | "icon";
   className?: string;
   showTooltip?: boolean;
+  "aria-label"?: string;
 }
 
 export const StarButton = ({
@@ -27,6 +28,7 @@ export const StarButton = ({
   size = "icon",
   className = "",
   showTooltip = true,
+  "aria-label": ariaLabel,
 }: StarButtonProps) => {
   const setStarred = useMutation(api.bookmarks.mutations.setStarred);
   const [isPending, setIsPending] = useState(false);
@@ -48,6 +50,8 @@ export const StarButton = ({
     toggleStar();
   };
 
+  const label = ariaLabel ?? (starred ? "Unstar" : "Star");
+
   const button = (
     <Button
       variant={variant}
@@ -56,6 +60,7 @@ export const StarButton = ({
       onClick={handleClick}
       disabled={isPending}
       data-testid="star-button"
+      aria-label={label}
     >
       <Star
         className={cn(

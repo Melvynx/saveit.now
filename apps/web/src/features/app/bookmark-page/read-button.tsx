@@ -18,6 +18,7 @@ interface ReadButtonProps {
   size?: "default" | "sm" | "lg" | "icon";
   className?: string;
   showTooltip?: boolean;
+  "aria-label"?: string;
 }
 
 export const ReadButton = ({
@@ -27,6 +28,7 @@ export const ReadButton = ({
   size = "icon",
   className = "",
   showTooltip = true,
+  "aria-label": ariaLabel,
 }: ReadButtonProps) => {
   const setRead = useMutation(api.bookmarks.mutations.setRead);
   const [isPending, setIsPending] = useState(false);
@@ -48,6 +50,8 @@ export const ReadButton = ({
     toggleRead();
   };
 
+  const label = ariaLabel ?? (read ? "Mark as unread" : "Mark as read");
+
   const button = (
     <Button
       variant={variant}
@@ -55,6 +59,7 @@ export const ReadButton = ({
       className={cn(size === "icon" && "size-8", className)}
       onClick={handleClick}
       disabled={isPending}
+      aria-label={label}
     >
       <BookOpen
         className={cn(

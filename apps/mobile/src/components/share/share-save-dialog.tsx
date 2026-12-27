@@ -24,7 +24,7 @@ export type ShareSaveError = {
 type ShareSaveDialogProps = {
   title: string;
   message: string;
-  headerStatus: "loading" | "auth" | "error";
+  headerStatus: "loading" | "auth" | "error" | "success";
   payload: ShareIntentPayload | null;
   activeError: ShareIntentPayloadError | ShareSaveError | null;
   needsAuth: boolean;
@@ -91,17 +91,32 @@ function ShareDialog({
   );
 }
 
-function HeaderBadge({ status }: { status: "loading" | "auth" | "error" }) {
+function HeaderBadge({
+  status,
+}: {
+  status: "loading" | "auth" | "error" | "success";
+}) {
   const colors = useThemeColors();
   const icon =
     status === "error"
       ? "alert-circle-outline"
       : status === "auth"
         ? "lock-closed-outline"
-        : "bookmark-outline";
+        : status === "success"
+          ? "checkmark-circle-outline"
+          : "bookmark-outline";
   const background =
-    status === "error" ? `${colors.destructive}1A` : colors.secondary;
-  const iconColor = status === "error" ? colors.destructive : colors.foreground;
+    status === "error"
+      ? `${colors.destructive}1A`
+      : status === "success"
+        ? `${colors.primary}1A`
+        : colors.secondary;
+  const iconColor =
+    status === "error"
+      ? colors.destructive
+      : status === "success"
+        ? colors.primary
+        : colors.foreground;
 
   return (
     <View

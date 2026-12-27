@@ -41,7 +41,7 @@ function stripTrailingPunctuation(value: string) {
   return result;
 }
 
-function normalizeHttpUrl(value: string | null | undefined): string | null {
+export function normalizeHttpUrl(value: string | null | undefined): string | null {
   if (!value) return null;
 
   const candidate = stripTrailingPunctuation(value);
@@ -49,9 +49,17 @@ function normalizeHttpUrl(value: string | null | undefined): string | null {
     ? `https://${candidate}`
     : candidate;
 
+  // Hermes/RN `URL` can resolve bare strings against the Metro bundle URL.
+  if (!/^https?:\/\//i.test(withProtocol)) {
+    return null;
+  }
+
   try {
     const parsed = new URL(withProtocol);
     if (parsed.protocol !== "http:" && parsed.protocol !== "https:") {
+      return null;
+    }
+    if (!parsed.hostname) {
       return null;
     }
     return parsed.toString();

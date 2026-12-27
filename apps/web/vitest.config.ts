@@ -30,6 +30,7 @@ export default defineConfig({
       "@/components": path.resolve(__dirname, "./src/components"),
       "@/features": path.resolve(__dirname, "./src/features"),
       "@/hooks": path.resolve(__dirname, "./src/hooks"),
+      "@convex": path.resolve(__dirname, "../../packages/backend/convex"),
       "@test": path.resolve(__dirname, "./test"),
       "@workspace/ui": path.resolve(__dirname, "../../packages/ui/src"),
     },

@@ -2337,7 +2337,7 @@ DEPENDENCIES:
   - "ExpoModulesCore (from `../../../node_modules/.pnpm/expo-modules-core@3.0.30_react-native@0.81.5_@babel+core@7.28.0_@react-native-community_056d84c8ea966a4649808dd14f6e4ed3/node_modules/expo-modules-core`)"
   - "ExpoNetwork (from `../../../node_modules/.pnpm/expo-network@8.0.8_expo@54.0.35_react@19.1.0/node_modules/expo-network/ios`)"
   - "ExpoSecureStore (from `../../../node_modules/.pnpm/expo-secure-store@15.0.8_expo@54.0.35/node_modules/expo-secure-store/ios`)"
-  - "ExpoShareIntentModule (from `../../../node_modules/.pnpm/expo-share-intent@5.1.1_expo-constants@18.0.13_expo-linking@8.0.12_expo@54.0.35_react-n_38ae811868e87622ea24d2c5293c03c2/node_modules/expo-share-intent/ios`)"
+  - "ExpoShareIntentModule (from `../../../node_modules/.pnpm/expo-share-intent@5.1.1_patch_hash=28a9a64631c0859280b44e8aa59f0d972d12bc1e262348d40243_217aacc47fe66cbc81503c135b1b11ce/node_modules/expo-share-intent/ios`)"
   - "ExpoSplashScreen (from `../../../node_modules/.pnpm/expo-splash-screen@31.0.13_expo@54.0.35_typescript@5.9.3/node_modules/expo-splash-screen/ios`)"
   - "ExpoSystemUI (from `../../../node_modules/.pnpm/expo-system-ui@6.0.9_expo@54.0.35_react-native-web@0.21.2_react-dom@19.1.0_react@19.1.0_590173ba9fcc5eb2de1d9d2e6d590035/node_modules/expo-system-ui/ios`)"
   - "ExpoWebBrowser (from `../../../node_modules/.pnpm/expo-web-browser@15.0.11_expo@54.0.35_react-native@0.81.5_@babel+core@7.28.0_@react-nat_ef7e7da105ee50844c016b3a72347cf5/node_modules/expo-web-browser/ios`)"
@@ -2484,7 +2484,7 @@ EXTERNAL SOURCES:
   ExpoSecureStore:
     :path: "../../../node_modules/.pnpm/expo-secure-store@15.0.8_expo@54.0.35/node_modules/expo-secure-store/ios"
   ExpoShareIntentModule:
-    :path: "../../../node_modules/.pnpm/expo-share-intent@5.1.1_expo-constants@18.0.13_expo-linking@8.0.12_expo@54.0.35_react-n_38ae811868e87622ea24d2c5293c03c2/node_modules/expo-share-intent/ios"
+    :path: "../../../node_modules/.pnpm/expo-share-intent@5.1.1_patch_hash=28a9a64631c0859280b44e8aa59f0d972d12bc1e262348d40243_217aacc47fe66cbc81503c135b1b11ce/node_modules/expo-share-intent/ios"
   ExpoSplashScreen:
     :path: "../../../node_modules/.pnpm/expo-splash-screen@31.0.13_expo@54.0.35_typescript@5.9.3/node_modules/expo-splash-screen/ios"
   ExpoSystemUI:
