@@ -1,0 +1,58 @@
+name: Publish saveitnow to npm
+
+# Raise "version" in packages/saveit/package.json and push to main: this puts it on npm.
+# No secret here: npm trusts this exact file (package settings > Trusted Publisher), so renaming it breaks publishing.
+# "Run workflow" with dry_run ticked does everything except the final upload.
+
+on:
+  push:
+    branches: [main]
+    paths: ["packages/saveit/package.json"]
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Build and test without publishing
+        type: boolean
+        default: true
+
+concurrency:
+  group: npm-publish
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - id: version
+        name: Is this version already on npm?
+        working-directory: packages/saveit
+        run: |
+          name=$(node -p "require('./package.json').name")
+          version=$(node -p "require('./package.json').version")
+          versions=$(npm view "$name" versions --json)
+          new=$(VERSIONS="$versions" node -p "![].concat(JSON.parse(process.env.VERSIONS)).includes('$version')")
+          echo "$name $version, new: $new"
+          echo "new=$new" >> "$GITHUB_OUTPUT"
+      - if: steps.version.outputs.new == 'true' || inputs.dry_run
+        uses: pnpm/action-setup@v4
+      # Trusted publishing needs npm 11.5.1 or later, which comes with Node 24.
+      - if: steps.version.outputs.new == 'true' || inputs.dry_run
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+      - if: steps.version.outputs.new == 'true' || inputs.dry_run
+        run: pnpm install --frozen-lockfile --ignore-scripts --filter saveitnow
+      - if: steps.version.outputs.new == 'true' || inputs.dry_run
+        run: pnpm lint && pnpm build && node dist/cli.js --help
+        working-directory: packages/saveit
+      - if: steps.version.outputs.new == 'true' && !inputs.dry_run
+        name: Publish
+        working-directory: packages/saveit
+        run: npm publish --access public
