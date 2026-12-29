@@ -8,8 +8,18 @@ const DIRECT_GEMINI_BASE_URL =
   "https://generativelanguage.googleapis.com/v1beta";
 type FetchInput = Parameters<typeof fetch>[0];
 type FetchInit = Parameters<typeof fetch>[1];
+const GEMINI_GENERATE_PATH = /:(generateContent|streamGenerateContent)$/;
 
-export const directGeminiProvider = createGoogleGenerativeAI({});
+// Opt out of Google's optional developer project logging on direct Gemini calls.
+const directGeminiFetch = ((input: FetchInput, init?: FetchInit) =>
+  globalThis.fetch(
+    input,
+    optOutOfGeminiLogging(getRequestUrl(input), init),
+  )) as typeof fetch;
+
+export const directGeminiProvider = createGoogleGenerativeAI({
+  fetch: directGeminiFetch,
+});
 
 export function createApiyiGeminiProvider(): GoogleGenerativeAIProvider | null {
   const apiKey = process.env.APIYI_API_KEY;
@@ -86,9 +96,32 @@ function createApiyiFallbackFetch(baseURL: string): typeof fetch {
 
     return globalThis.fetch(
       directUrl,
-      getReplayInit(input, init, directApiKey),
+      optOutOfGeminiLogging(
+        directUrl,
+        getReplayInit(input, init, directApiKey),
+      ),
     );
   }) as typeof fetch;
+}
+
+export function optOutOfGeminiLogging(
+  url: string,
+  init: FetchInit | undefined,
+): FetchInit | undefined {
+  if (!GEMINI_GENERATE_PATH.test(new URL(url).pathname)) return init;
+  if (typeof init?.body !== "string") return init;
+
+  let payload: unknown;
+  try {
+    payload = JSON.parse(init.body);
+  } catch {
+    return init;
+  }
+  if (typeof payload !== "object" || payload === null || Array.isArray(payload))
+    return init;
+  if ((payload as { store?: unknown }).store === false) return init;
+
+  return { ...init, body: JSON.stringify({ ...payload, store: false }) };
 }
 
 function getRequestUrl(input: FetchInput): string {
