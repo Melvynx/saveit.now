@@ -16,6 +16,7 @@ FROM base AS deps
 ENV CI="true"
 
 COPY .npmrc .pnpmfile.cjs package.json pnpm-lock.yaml pnpm-workspace.yaml turbo.json ./
+COPY patches/ ./patches/
 COPY scripts/postinstall-codegen.mjs ./scripts/postinstall-codegen.mjs
 COPY apps/web/package.json ./apps/web/package.json
 COPY packages/backend/package.json ./packages/backend/package.json
