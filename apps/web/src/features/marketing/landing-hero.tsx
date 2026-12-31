@@ -1,5 +1,6 @@
 "use client";
 
+import { DEFAULT_FAVICON } from "@/features/app/bookmark.default";
 import { LandingAppButton } from "./landing-app-button";
 import { CheckIcon, Loader2Icon, SearchIcon, SparklesIcon } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
@@ -8,8 +9,7 @@ const DEMO_BOOKMARKS = [
   {
     title: "A Crash Course on Caching Fundamentals",
     domain: "swequiz.com",
-    favicon:
-      "https://saveit.mlvcdn.com/users/vO5Y7R4q2ZMb22Yp6HgmQfYvstbJbylf/bookmarks/01JWFQP72T574APQCNEZV52XA2/favicon.ico",
+    favicon: DEFAULT_FAVICON,
     preview:
       "https://saveit.mlvcdn.com/users/vO5Y7R4q2ZMb22Yp6HgmQfYvstbJbylf/bookmarks/01JWFQP72T574APQCNEZV52XA2/screenshot.jpg",
   },

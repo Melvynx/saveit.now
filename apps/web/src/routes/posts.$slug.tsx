@@ -3,7 +3,7 @@ import { Badge } from "@workspace/ui/components/badge";
 import { Button } from "@workspace/ui/components/button";
 import { Typography } from "@workspace/ui/components/typography";
 import { ArrowLeft, Calendar, Clock, User } from "lucide-react";
-import { marked } from "marked";
+import { marked, Renderer, type Tokens } from "marked";
 
 import {
   LANDING_HEAD_LINKS,
@@ -13,9 +13,15 @@ import { LandingHeader } from "@/features/marketing/landing/header";
 import { Footer } from "@/features/page/footer";
 import { getPostBySlug } from "@/lib/mdx/posts-manager";
 
+class PostRenderer extends Renderer {
+  override table(token: Tokens.Table) {
+    return `<div class="max-w-full overflow-x-auto [&_code]:whitespace-nowrap" role="region" aria-label="Scrollable table" tabindex="0">${super.table(token)}</div>`;
+  }
+}
+
 async function getPostData(data: { slug: string }) {
   const post = await getPostBySlug(data.slug);
-  return { post, html: post ? marked.parse(post.content) : "" };
+  return { post, html: post ? marked.parse(post.content, { renderer: new PostRenderer() }) : "" };
 }
 
 export const Route = createFileRoute("/posts/$slug")({
@@ -70,7 +76,7 @@ function BlogPostPage() {
 
   if (!post) {
     return (
-      <div className="landing-page landing-dusk dark bg-[#120a10] text-[#f7ede8]">
+      <div className="landing-page landing-dusk min-w-0 dark bg-[#120a10] text-[#f7ede8]">
         <LandingStyle />
         <LandingHeader />
         <div className="mx-auto max-w-6xl px-6 pt-24 pb-24 sm:pt-28">
@@ -128,7 +134,7 @@ function BlogPostPage() {
   };
 
   return (
-    <div className="landing-page landing-dusk dark bg-[#120a10] text-[#f7ede8]">
+    <div className="landing-page landing-dusk min-w-0 dark bg-[#120a10] text-[#f7ede8]">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -171,7 +177,7 @@ function BlogPostPage() {
                 {post.frontmatter.description}
               </Typography>
 
-              <div className="flex items-center gap-6 text-sm text-[#a89099]">
+              <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-[#a89099]">
                 <div className="flex items-center gap-2">
                   <User className="size-4" />
                   {post.frontmatter.author}
