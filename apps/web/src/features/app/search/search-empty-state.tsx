@@ -23,7 +23,7 @@ export function SearchEmptyState({
       <div className="mb-5 flex size-11 items-center justify-center rounded-full bg-muted ring-1 ring-foreground/6">
         <SearchX className="size-5 text-muted-foreground" aria-hidden="true" />
       </div>
-      <h2 className="font-serif text-2xl leading-tight tracking-tight text-foreground text-balance">
+      <h2 className="max-w-full font-serif text-2xl wrap-anywhere leading-tight tracking-tight text-foreground text-balance">
         {trimmed ? (
           <>Nothing matches “{trimmed}”</>
         ) : (
@@ -65,7 +65,7 @@ export function SearchEmptyState({
           <Button
             asChild
             size="sm"
-            className="h-8 gap-1.5 rounded-full px-3"
+            className="h-8 gap-1.5 rounded-full bg-[color-mix(in_oklch,var(--primary)_84%,black)] px-3 hover:bg-[color-mix(in_oklch,var(--primary)_78%,black)] dark:bg-primary dark:hover:bg-primary/90"
           >
             <Link to="/app/agents" search={{ q: trimmed }}>
               <Sparkles className="size-3.5" aria-hidden="true" />
