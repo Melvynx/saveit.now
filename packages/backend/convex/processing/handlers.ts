@@ -42,7 +42,7 @@ import {
   isScreenshotUrlValid,
 } from "./screenshot";
 import { embedDocument, EMBEDDING_MODEL_KEY } from "./embeddings";
-import { withGeminiFallback } from "../lib/gemini_provider";
+import { gatewayGoogle, textModel } from "../lib/ai_gateway";
 import { safeFetch } from "../lib/safe_fetch";
 import { getTweetId, resolveAssetUrl } from "./detect";
 
@@ -76,14 +76,12 @@ async function generateAndCreateTagNames(
       ? `${systemPrompt}\n\nExisting user tags: ${existingTagNames.join(", ")}\nPrioritize reusing these existing tags when appropriate before creating new ones.`
       : systemPrompt;
 
-  const result = await withGeminiFallback((google) =>
-    generateObject({
-      model: google(GEMINI_MODEL_IDS.cheap),
-      system: enhancedSystemPrompt,
-      prompt,
-      schema: z.object({ tags: z.array(z.string()) }),
-    }),
-  );
+  const result = await generateObject({
+    model: textModel(),
+    system: enhancedSystemPrompt,
+    prompt,
+    schema: z.object({ tags: z.array(z.string()) }),
+  });
 
   return (result.object as { tags?: string[] }).tags ?? [];
 }
@@ -870,13 +868,11 @@ Focus on finding the main product being sold, its price, brand, and other key de
       category: z.string().optional().describe("Product category"),
     });
 
-    const result = await withGeminiFallback((google) =>
-      generateObject({
-        model: google(GEMINI_MODEL_IDS.cheap),
-        schema: ProductExtractionSchema,
-        prompt,
-      }),
-    );
+    const result = await generateObject({
+      model: gatewayGoogle()(GEMINI_MODEL_IDS.cheap),
+      schema: ProductExtractionSchema,
+      prompt,
+    });
 
     return {
       name: result.object.name,
@@ -1127,26 +1123,24 @@ export async function processImageBookmark(
 
   const base64Content = buffer.toString("base64");
 
-  const imageAnalysisResult = await withGeminiFallback((google) =>
-    generateText({
-      model: google(GEMINI_MODEL_IDS.cheap),
-      messages: [
-        {
-          role: "user",
-          content: [
-            {
-              type: "text",
-              text: "Analyze this image in detail. Describe what you see, including objects, people, colors, composition, style, and any text visible in the image.",
-            },
-            {
-              type: "image",
-              image: base64Content,
-            },
-          ],
-        },
-      ],
-    }),
-  );
+  const imageAnalysisResult = await generateText({
+    model: gatewayGoogle()(GEMINI_MODEL_IDS.cheap),
+    messages: [
+      {
+        role: "user",
+        content: [
+          {
+            type: "text",
+            text: "Analyze this image in detail. Describe what you see, including objects, people, colors, composition, style, and any text visible in the image.",
+          },
+          {
+            type: "image",
+            image: base64Content,
+          },
+        ],
+      },
+    ],
+  });
 
   const imageAnalysis = imageAnalysisResult.text;
 
@@ -1229,25 +1223,23 @@ export async function processPdfBookmark(
   );
 
   // Gemini multimodal PDF analysis
-  const pdfAnalysisResult = await withGeminiFallback((google) =>
-    generateText({
-      model: google(GEMINI_MODEL_IDS.cheap),
-      system: PDF_SUMMARY_PROMPT,
-      messages: [
-        {
-          role: "user",
-          content: [
-            { type: "text", text: "Here is the PDF file" },
-            {
-              type: "file",
-              data: new Uint8Array(pdfContent),
-              mediaType: "application/pdf",
-            },
-          ],
-        },
-      ],
-    }),
-  );
+  const pdfAnalysisResult = await generateText({
+    model: gatewayGoogle()(GEMINI_MODEL_IDS.cheap),
+    system: PDF_SUMMARY_PROMPT,
+    messages: [
+      {
+        role: "user",
+        content: [
+          { type: "text", text: "Here is the PDF file" },
+          {
+            type: "file",
+            data: new Uint8Array(pdfContent),
+            mediaType: "application/pdf",
+          },
+        ],
+      },
+    ],
+  });
 
   const pdfAnalysis = pdfAnalysisResult.text;
 

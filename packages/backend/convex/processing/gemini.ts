@@ -3,7 +3,7 @@
 import { generateObject, generateText } from "ai";
 import type { ZodSchema } from "zod";
 import { GEMINI_GENERATION_MODELS } from "../lib/gemini_models";
-import { withGeminiFallback } from "../lib/gemini_provider";
+import { gatewayGoogle, textModel } from "../lib/ai_gateway";
 import { EMBEDDING_MODEL } from "./embedding_format";
 
 export const GEMINI_MODEL_IDS = {
@@ -13,20 +13,18 @@ export const GEMINI_MODEL_IDS = {
 } as const;
 
 /**
- * generateSummary — wrapper around generateText using Gemini.
+ * generateSummary — wrapper around generateText for bookmark summaries.
  */
 export async function generateSummary(
   systemPrompt: string,
   userInput: string,
   model?: string,
 ): Promise<string> {
-  const result = await withGeminiFallback((google) =>
-    generateText({
-      model: google(model ?? GEMINI_MODEL_IDS.cheap),
-      system: systemPrompt,
-      prompt: userInput,
-    }),
-  );
+  const result = await generateText({
+    model: model ? gatewayGoogle()(model) : textModel(),
+    system: systemPrompt,
+    prompt: userInput,
+  });
   return result.text || "";
 }
 
@@ -39,14 +37,12 @@ export async function generateStructured<T>(
   schema: ZodSchema<T>,
   model?: string,
 ): Promise<T> {
-  const result = await withGeminiFallback((google) =>
-    generateObject({
-      model: google(model ?? GEMINI_MODEL_IDS.cheap),
-      system: systemPrompt,
-      prompt: userPrompt,
-      schema,
-    }),
-  );
+  const result = await generateObject({
+    model: gatewayGoogle()(model ?? GEMINI_MODEL_IDS.cheap),
+    system: systemPrompt,
+    prompt: userPrompt,
+    schema,
+  });
   return result.object as T;
 }
 

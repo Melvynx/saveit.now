@@ -15,12 +15,8 @@ import { internal } from "../_generated/api";
 import { internalAction } from "../_generated/server";
 import { authAction } from "../functions";
 import { bookmarkType } from "../schema";
-import {
-  EMBEDDING_MODEL,
-  EMBEDDING_PROVIDER_OPTIONS,
-  formatSearchQuery,
-  isCompatibleSearchEmbeddingModel,
-} from "../processing/embedding_format";
+import { embedQuery } from "../processing/embeddings";
+import { isCompatibleSearchEmbeddingModel } from "../processing/embedding_format";
 import {
   applyOpenFrequencyBoost,
   bookmarkToSearchResult,
@@ -40,25 +36,6 @@ import {
 
 const VECTOR_SEARCH_DEFAULT_CANDIDATE_LIMIT = 50;
 const VECTOR_SEARCH_FILTERED_CANDIDATE_LIMIT = 256;
-
-// ---------------------------------------------------------------------------
-// Local embedQuery (mirrors processing/embeddings.ts embedQuery but for search)
-// ---------------------------------------------------------------------------
-
-async function embedQueryLocal(text: string): Promise<number[]> {
-  const { embed } = await import("ai");
-  const { createGoogleGenerativeAI } = await import("@ai-sdk/google");
-
-  const google = createGoogleGenerativeAI({});
-
-  const result = await embed({
-    model: google.embeddingModel(EMBEDDING_MODEL),
-    value: formatSearchQuery(text),
-    providerOptions: EMBEDDING_PROVIDER_OPTIONS,
-  });
-
-  return result.embedding;
-}
 
 // ---------------------------------------------------------------------------
 // Shared search response type
@@ -139,12 +116,9 @@ async function runVectorSearch(
 
   let vector: number[];
   try {
-    vector = await embedQueryLocal(query.trim());
-  } catch (error) {
-    console.error(
-      "[search] query embedding failed, falling back to title",
-      error,
-    );
+    vector = await embedQuery(query.trim());
+  } catch {
+    console.error("[search] query embedding failed, falling back to title");
     return mergeTitleMatches(ctx, [], titleFallbackArgs);
   }
 

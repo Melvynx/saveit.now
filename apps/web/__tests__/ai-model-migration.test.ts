@@ -40,11 +40,10 @@ describe("AI model migration", () => {
     );
   });
 
-  it("keeps bookmark processing and search off OpenAI generation and embedding models", () => {
+  it("keeps bookmark indexing and search in the existing Gemini vector space", () => {
     const offenders = GEMINI_PROCESSING_FILES.flatMap((relativePath) => {
       const content = readProjectFile(relativePath);
       const forbiddenPatterns = [
-        "OPENAI_MODELS.cheap",
         "OPENAI_MODELS.embedding",
         "text-embedding-3-small",
       ];

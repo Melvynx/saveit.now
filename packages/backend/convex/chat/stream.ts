@@ -15,7 +15,7 @@ import { webCorsHeaders } from "../utils/cors";
 import { internal } from "../_generated/api";
 import { authComponent, createAuth } from "../auth/config";
 import { GEMINI_GENERATION_MODELS } from "../lib/gemini_models";
-import { withGeminiFallback } from "../lib/gemini_provider";
+import { gatewayGoogle, textModel } from "../lib/ai_gateway";
 
 // ---------------------------------------------------------------------------
 // System prompt (verbatim from Spec 06 §2.1)
@@ -636,16 +636,17 @@ You can filter by:
   // ---- Stream text ----
   const thinkingConfig = getThinkingConfig(enableThinking);
 
-  const result = await withGeminiFallback(async (google) =>
-    streamText({
-      model: google(GEMINI_GENERATION_MODELS.normal),
-      system: SYSTEM_PROMPT,
-      messages: await convertToModelMessages(messages as UIMessage[]),
-      tools,
-      stopWhen: stepCountIs(20),
-      providerOptions: thinkingConfig.providerOptions,
-    }),
-  );
+  const result = streamText({
+    model: enableThinking
+      ? gatewayGoogle()(GEMINI_GENERATION_MODELS.normal)
+      : textModel(),
+    system: SYSTEM_PROMPT,
+    messages: await convertToModelMessages(messages as UIMessage[]),
+    tools,
+    stopWhen: stepCountIs(20),
+    onError: () => console.error("[chat.stream] inference failed"),
+    providerOptions: thinkingConfig.providerOptions,
+  });
 
   const originalMessages = messages as UIMessage[];
   const streamResponse = result.toUIMessageStreamResponse({
@@ -695,8 +696,8 @@ You can filter by:
 export const chatStreamHandler = httpAction(async (ctx, request) => {
   try {
     return await handleChatStream(ctx, request);
-  } catch (error) {
-    console.error("[chat.stream] request failed", error);
+  } catch {
+    console.error("[chat.stream] request failed");
     return Response.json(
       { error: "Chat request failed", success: false },
       {

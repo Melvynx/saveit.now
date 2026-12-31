@@ -15,10 +15,11 @@ describe("Gemini model configuration", () => {
     expect(content).toContain('normal: "gemini-3.8-flash"');
   });
 
-  it("uses the central normal Gemini model for chat", () => {
+  it("routes standard chat to the text model and thinking to Gemini", () => {
     const content = readProjectFile("../../packages/backend/convex/chat/stream.ts");
 
-    expect(content).toContain("GEMINI_GENERATION_MODELS.normal");
+    expect(content).toContain("gatewayGoogle()(GEMINI_GENERATION_MODELS.normal)");
+    expect(content).toContain(": textModel()");
   });
 
   it("keeps Gemini embeddings on the 1536-dimension Convex vector index", () => {

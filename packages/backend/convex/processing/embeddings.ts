@@ -1,6 +1,6 @@
 "use node";
 
-import { createGoogleGenerativeAI } from "@ai-sdk/google";
+import { gatewayGoogle } from "../lib/ai_gateway";
 import { embed, embedMany } from "ai";
 import { internal } from "../_generated/api";
 import { internalAction } from "../_generated/server";
@@ -13,8 +13,6 @@ import {
   formatSearchQuery,
 } from "./embedding_format";
 
-const google = createGoogleGenerativeAI({});
-
 export {
   EMBEDDING_DIMENSIONS,
   EMBEDDING_MODEL,
@@ -22,7 +20,7 @@ export {
 } from "./embedding_format";
 
 function getEmbeddingModel() {
-  return google.embeddingModel(EMBEDDING_MODEL);
+  return gatewayGoogle().embeddingModel(EMBEDDING_MODEL);
 }
 
 /**
