@@ -27,6 +27,7 @@ import { assertSafeRemoteUrl, safeFetch } from "../lib/safe_fetch";
 import {
   buildRedditPostHtml,
   getRedditPost,
+  isTweetForbiddenError,
   isUsableRenderedHtml,
 } from "./detect";
 import { fetchRenderedHtml } from "./screenshot";
@@ -97,15 +98,33 @@ export const analyzeUrl = internalAction({
   },
 });
 
+/**
+ * processTweet — returns false (caller marks the bookmark fetch-failed, no
+ * retry) when the syndication API refuses the tweet with 403 Forbidden;
+ * every other error still throws so the step is retried.
+ */
 export const processTweet = internalAction({
   args: { bookmarkId: v.id("bookmarks"), userId: v.string() },
-  returns: v.null(),
+  returns: v.boolean(),
   handler: async (ctx, { bookmarkId, userId }) => {
     const bookmark = await loadBookmark(ctx, bookmarkId, userId);
-    if (!bookmark) return null;
-    const result = await processTweetBookmark(ctx, bookmark as never, userId);
+    if (!bookmark) return true;
+    let result: Awaited<ReturnType<typeof processTweetBookmark>>;
+    try {
+      result = await processTweetBookmark(ctx, bookmark as never, userId);
+    } catch (err) {
+      if (!isTweetForbiddenError(err)) throw err;
+      console.warn(
+        "[processing.processTweet] tweet forbidden, fetch-failed fallback",
+        {
+          bookmarkId,
+          status: (err as { status: number }).status,
+        },
+      );
+      return false;
+    }
     await persistHandlerResult(ctx, bookmarkId, userId, result);
-    return null;
+    return true;
   },
 });
 
