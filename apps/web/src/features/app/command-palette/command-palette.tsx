@@ -476,13 +476,13 @@ function PaletteBody({
                 key={item.id}
                 value={item.id}
                 onSelect={item.onSelect}
-                className="group/item flex h-11 cursor-default items-center gap-3 rounded-lg px-2.5 text-[13.5px] text-foreground outline-none select-none data-[selected=true]:bg-accent"
+                className="group/item flex min-h-11 py-1.5 cursor-default items-center gap-3 rounded-lg px-2.5 text-[13.5px] text-foreground outline-none select-none data-[selected=true]:bg-accent"
               >
                 {item.icon}
-                <span className="flex min-w-0 flex-1 items-baseline gap-2">
-                  <span className="min-w-0 truncate font-medium">{item.title}</span>
+                <span className="flex min-w-0 flex-1 flex-col sm:flex-row sm:items-baseline sm:gap-2">
+                  <span className="max-w-full min-w-0 wrap-anywhere font-medium sm:truncate">{item.title}</span>
                   {item.subtitle ? (
-                    <span className="max-w-[45%] shrink-0 truncate text-[12px] text-muted-foreground">
+                    <span className="max-w-full shrink-0 truncate text-[12px] text-muted-foreground sm:max-w-[45%]">
                       {item.subtitle}
                     </span>
                   ) : null}

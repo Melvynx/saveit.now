@@ -44,7 +44,7 @@ function TagOption({
       className="gap-2 rounded-md px-2 py-1.5 text-[13px] [&>svg:last-child]:text-primary"
     >
       <Hash className="size-3.5 text-muted-foreground" aria-hidden="true" />
-      <span className="min-w-0 flex-1 truncate">{name}</span>
+      <span className="min-w-0 flex-1 wrap-anywhere">{name}</span>
     </CommandItem>
   );
 }

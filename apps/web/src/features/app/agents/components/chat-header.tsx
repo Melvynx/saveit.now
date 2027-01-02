@@ -37,6 +37,7 @@ export function ChatHeader({
                   variant="ghost"
                   size="sm"
                   onClick={onNewConversation}
+                  aria-label="New chat"
                   disabled={!canStartNew}
                   className="text-muted-foreground hover:text-foreground"
                 />

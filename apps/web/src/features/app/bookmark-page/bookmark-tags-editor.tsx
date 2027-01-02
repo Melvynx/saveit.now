@@ -86,23 +86,23 @@ export function BookmarkTagsEditor({
       {chips.map((tag) => (
         <span
           key={tag.name}
-          className="group/tag inline-flex h-6 items-center gap-1 rounded-full bg-muted pr-1 pl-2 text-xs text-foreground ring-1 ring-foreground/5 ring-inset"
+          className="inline-flex min-h-6 max-w-full items-center gap-1 rounded-xl bg-muted pr-1 pl-2 text-xs text-foreground ring-1 ring-foreground/5 ring-inset"
         >
           {tag.type === "IA" ? (
             <Sparkles
               aria-label="Suggested by AI"
-              className="size-3 text-muted-foreground"
+              className="size-3 shrink-0 text-muted-foreground"
             />
           ) : (
-            <Hash className="size-3 text-muted-foreground" />
+            <Hash className="size-3 shrink-0 text-muted-foreground" />
           )}
-          <span className="max-w-40 truncate">{tag.name}</span>
+          <span className="wrap-anywhere">{tag.name}</span>
           <button
             type="button"
             aria-label={`Remove tag ${tag.name}`}
             disabled={disabled}
             onClick={() => removeTag(tag.name)}
-            className="flex size-4 items-center justify-center rounded-full text-muted-foreground opacity-60 transition-opacity outline-none group-hover/tag:opacity-100 hover:bg-foreground/10 hover:text-foreground focus-visible:opacity-100 focus-visible:ring-2 focus-visible:ring-ring/50"
+            className="flex size-6 shrink-0 items-center justify-center rounded-full text-muted-foreground outline-none hover:bg-foreground/10 hover:text-foreground focus-visible:ring-2 focus-visible:ring-foreground"
           >
             <X className="size-3" />
           </button>
@@ -153,7 +153,7 @@ export function BookmarkTagsEditor({
                       onSelect={() => addTag(tag.name)}
                     >
                       <Hash className="text-muted-foreground" />
-                      <span className="truncate">{tag.name}</span>
+                      <span className="wrap-anywhere">{tag.name}</span>
                     </CommandItem>
                   ))}
                 </CommandGroup>
